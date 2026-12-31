@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>The Night of Divine Ascension 2027 – Ticket Verification</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <main class="page page-narrow">
+    <div class="brand-block">
+      <h1>The Night of Divine Ascension 2027</h1>
+      <p>Entrance verification</p>
+    </div>
+
+    <section class="card">
+      <div id="storageBanner" class="notice hidden"></div>
+      <div id="tabBanner" class="notice hidden"></div>
+      <div class="event-meta">
+        <strong id="eventDate"></strong>
+        <span id="eventVenue"></span>
+      </div>
+
+      <p id="registryStatus" class="muted"></p>
+
+      <div class="field">
+        <label for="registryInput">Import ticket registry</label>
+        <input id="registryInput" type="file" accept="application/json,.json" />
+      </div>
+      <div class="actions export-row">
+        <button id="exportCheckinBtn" class="btn btn-secondary" type="button">Export check-in registry</button>
+      </div>
+
+      <div class="scanner-shell">
+        <div id="reader"></div>
+      </div>
+      <div class="actions scanner-actions">
+        <button id="startScannerBtn" class="btn btn-primary" type="button">Start scanner</button>
+        <button id="stopScannerBtn" class="btn btn-secondary hidden" type="button">Stop scanner</button>
+      </div>
+
+      <form id="manualForm" style="margin-top:18px">
+        <div class="field">
+          <label for="manualReference">Manual ticket reference</label>
+          <input id="manualReference" type="text" autocomplete="off" placeholder="CR-XXXX-XXXX-XXXX" />
+        </div>
+        <button class="btn btn-primary" type="submit">Verify reference</button>
+      </form>
+
+      <div id="resultBox" class="result">
+        <p id="resultKicker" class="kicker"></p>
+        <h2 id="resultTitle"></h2>
+        <p id="resultDetail" class="detail"></p>
+        <p id="resultSub" class="sub"></p>
+        <button id="reverseCheckinBtn" class="btn btn-secondary hidden" type="button">Reverse this check-in</button>
+      </div>
+      <p class="muted reversal-note">
+        Anyone using this device can reverse a check-in. Use this only for a genuine mistake.
+      </p>
+    </section>
+  </main>
+
+  <script src="vendor/html5-qrcode.min.js"></script>
+  <script src="js/registry.js"></script>
+  <script src="js/verify.js"></script>
+</body>
+</html>

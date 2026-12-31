@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>The Night of Divine Ascension 2027 – Ticket Generator</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="brand-block">
+      <h1>The Night of Divine Ascension 2027</h1>
+      <p>Internal ticket generator</p>
+    </div>
+
+    <section class="card">
+      <div id="storageBanner" class="notice hidden"></div>
+      <div class="event-meta">
+        <strong id="eventDate"></strong>
+        <span id="eventVenue"></span>
+      </div>
+
+      <form id="ticketForm">
+        <div class="row row-3">
+          <div class="field">
+            <label for="attendeeName">Full name</label>
+            <input id="attendeeName" type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="ticketCategory">Ticket category</label>
+            <input id="ticketCategory" type="text" maxlength="60" required />
+          </div>
+          <div class="field">
+            <label for="phoneNumber">Phone number <span class="muted">(optional)</span></label>
+            <input id="phoneNumber" type="tel" maxlength="40" />
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Generate ticket</button>
+      </form>
+      <p id="statusLine" class="status-line"></p>
+
+      <div id="ticketPreview" class="preview">
+        <h2 id="previewName"></h2>
+        <p id="previewCategory" class="muted"></p>
+        <div id="previewQr" class="qr-box"></div>
+        <p id="previewReference"></p>
+        <button id="downloadPdfBtn" class="btn btn-secondary" type="button">Download PDF again</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bulk issue and registry</h2>
+      <div class="file-row">
+        <label class="file-label">CSV import
+          <input id="csvInput" type="file" accept=".csv,text/csv" />
+        </label>
+        <label class="file-label">Restore JSON registry
+          <input id="jsonInput" type="file" accept="application/json,.json" />
+        </label>
+        <button id="exportBtn" class="btn btn-secondary" type="button">Export JSON registry</button>
+        <button id="downloadAllBtn" class="btn btn-secondary" type="button">Download all PDFs</button>
+      </div>
+      <p id="registryCount" class="status-line"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Phone</th>
+              <th>Reference</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="registryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/qrcode.min.js"></script>
+  <script src="vendor/jspdf.umd.min.js"></script>
+  <script src="js/registry.js"></script>
+  <script src="js/generate.js"></script>
+</body>
+</html>
