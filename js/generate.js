@@ -23,6 +23,7 @@
   let registry = loaded.registry;
   let storageBlocked = !loaded.ok;
   let lastTicket = null;
+  let flyerImage = null;
 
   document.getElementById("eventDate").textContent = registryApi.EVENT.dateLabel;
   document.getElementById("eventVenue").textContent = registryApi.EVENT.venue;
@@ -162,6 +163,88 @@
     preview.classList.add("visible");
   }
 
+  function loadFlyer() {
+    if (flyerImage) return Promise.resolve(flyerImage);
+    return new Promise(function (resolve, reject) {
+      const image = new Image();
+      image.onload = function () {
+        flyerImage = image;
+        resolve(image);
+      };
+      image.onerror = function () {
+        reject(new Error("The ticket design could not be loaded."));
+      };
+      image.src = "assets/ticket-flyer.jpg";
+    });
+  }
+
+  function roundRect(ctx, x, y, width, height, radius) {
+    const r = Math.min(radius, width / 2, height / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + width, y, x + width, y + height, r);
+    ctx.arcTo(x + width, y + height, x, y + height, r);
+    ctx.arcTo(x, y + height, x, y, r);
+    ctx.arcTo(x, y, x + width, y, r);
+    ctx.closePath();
+  }
+
+  function fitText(ctx, text, maxWidth, startSize, minSize, weight) {
+    let size = startSize;
+    ctx.font = weight + " " + size + "px Georgia, serif";
+    while (size > minSize && ctx.measureText(text).width > maxWidth) {
+      size -= 1;
+      ctx.font = weight + " " + size + "px Georgia, serif";
+    }
+    return size;
+  }
+
+  function composeTicket(ticket, qrImage, flyer) {
+    const canvas = document.createElement("canvas");
+    canvas.width = flyer.width;
+    canvas.height = flyer.height;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(flyer, 0, 0);
+
+    ctx.fillStyle = "#f6efe4";
+    ctx.fillRect(48, 364, 670, 24);
+    ctx.fillStyle = "#7a0d16";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    fitText(ctx, ticket.name, 640, 20, 12, "bold");
+    ctx.fillText(ticket.name, 383, 376);
+
+    roundRect(ctx, 792, 224, 194, 50, 16);
+    ctx.fillStyle = "#7a0d16";
+    ctx.fill();
+    ctx.fillStyle = "#fff8f0";
+    fitText(ctx, ticket.category, 170, 26, 14, "bold");
+    ctx.fillText(ticket.category, 889, 250);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(818, 280, 142, 126);
+    return new Promise(function (resolve, reject) {
+      const qr = new Image();
+      qr.onload = function () {
+        ctx.drawImage(qr, 826, 286, 126, 126);
+        ctx.fillStyle = "#f6efe4";
+        roundRect(ctx, 792, 426, 194, 46, 18);
+        ctx.fill();
+        ctx.strokeStyle = "#c4a574";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#7a0d16";
+        fitText(ctx, ticket.reference, 176, 18, 12, "bold");
+        ctx.fillText(ticket.reference, 889, 450);
+        resolve(canvas.toDataURL("image/jpeg", 0.93));
+      };
+      qr.onerror = function () {
+        reject(new Error("The QR code could not be created."));
+      };
+      qr.src = qrImage;
+    });
+  }
+
   function renderRegistry() {
     registryCount.textContent =
       registry.tickets.length +
@@ -198,78 +281,13 @@
       });
   }
 
-  function buildPdf(ticket, qrImage) {
-    if (!qrImage) {
-      throw new Error("The QR code could not be created.");
+  function buildPdf(ticketImage) {
+    if (!ticketImage) {
+      throw new Error("The ticket design could not be created.");
     }
-
     const jsPDF = window.jspdf.jsPDF;
-    const doc = new jsPDF({ unit: "mm", format: [105, 180], orientation: "portrait" });
-
-    doc.setFillColor(15, 39, 68);
-    doc.rect(0, 0, 105, 42, "F");
-    doc.setFillColor(212, 175, 55);
-    doc.rect(0, 42, 105, 4, "F");
-
-    doc.setTextColor(212, 175, 55);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(9);
-    const titleLines = doc.splitTextToSize(registryApi.EVENT.name, 92);
-    doc.text(titleLines, 52.5, 14, { align: "center" });
-    doc.setTextColor(255, 255, 255);
-    doc.setFontSize(9);
-    doc.setFont("helvetica", "normal");
-    doc.text(registryApi.EVENT.dateLabel, 52.5, 25, { align: "center" });
-    doc.text(registryApi.EVENT.venue, 52.5, 31, { align: "center" });
-    doc.setFontSize(8);
-    doc.text("ADMIT ONE", 52.5, 38, { align: "center" });
-
-    let nameSize = 15;
-    let nameLines = doc.splitTextToSize(ticket.name, 88);
-    if (nameLines.length > 2) nameSize = 12;
-    if (nameLines.length > 3) {
-      nameSize = 11;
-      nameLines = nameLines.slice(0, 3);
-    }
-    doc.setTextColor(15, 39, 68);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(nameSize);
-    doc.text(nameLines, 52.5, 56, { align: "center" });
-
-    const nameBlock = nameLines.length * (nameSize * 0.42);
-    const categoryY = 56 + nameBlock + 7;
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(11);
-    doc.setTextColor(15, 39, 68);
-    doc.text(ticket.category.toUpperCase(), 52.5, categoryY, { align: "center" });
-
-    const qrY = categoryY + 7;
-    const qrSize = qrY + 56 + 28 <= 180 ? 56 : 52;
-    doc.addImage(qrImage, "PNG", (105 - qrSize) / 2, qrY, qrSize, qrSize);
-
-    const referenceY = qrY + qrSize + 8;
-    if (referenceY + 19 > 178) {
-      throw new Error("The ticket layout could not fit the attendee details.");
-    }
-    doc.setTextColor(15, 39, 68);
-    doc.setFont("courier", "bold");
-    doc.setFontSize(11);
-    doc.text(ticket.reference, 52.5, referenceY, { align: "center" });
-
-    doc.setDrawColor(212, 175, 55);
-    doc.setLineWidth(0.6);
-    doc.line(18, referenceY + 6, 87, referenceY + 6);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(92, 103, 112);
-    doc.text("Present this QR code at the entrance.", 52.5, referenceY + 14, {
-      align: "center",
-    });
-    doc.text("This ticket admits one guest and can be used once.", 52.5, referenceY + 19, {
-      align: "center",
-    });
-
+    const doc = new jsPDF({ unit: "mm", format: [210, 105], orientation: "landscape" });
+    doc.addImage(ticketImage, "JPEG", 0, 0, 210, 105);
     return doc;
   }
 
@@ -288,7 +306,13 @@
 
     return waitForQr(holder)
       .then(function (image) {
-        const doc = buildPdf(ticket, image);
+        if (!image) throw new Error("The QR code could not be created.");
+        return loadFlyer().then(function (flyer) {
+          return composeTicket(ticket, image, flyer);
+        });
+      })
+      .then(function (ticketImage) {
+        const doc = buildPdf(ticketImage);
         doc.save(ticket.reference + ".pdf");
         setStatus("PDF downloaded for " + ticket.reference + ".", "ok");
       })

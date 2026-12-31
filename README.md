@@ -7,8 +7,8 @@ This is not a ticketing platform. It does not use Google Apps Script, Google For
 ## Event details
 
 - **Event:** THE NIGHT OF DIVINE ASCENSION 2027
-- **Date:** Thursday, 31 December 2026, 9:00 PM
-- **Venue:** Tse Addo – BethLog Towers
+- **Date:** Thursday, 31 December 2026 – Friday, 1 January 2027, 6:00 PM – 1:00 AM
+- **Venue:** To be announced
 
 ## What this includes
 
@@ -23,6 +23,7 @@ Tickets are stored in the browser on the machine that created them. The official
 index.html              Entrance verification page
 generate.html           Internal ticket generator
 css/app.css             Shared styling
+assets/                 Flyer artwork used for tickets and portal branding
 js/registry.js          Ticket records, validation, import/export helpers
 js/generate.js          Ticket issuing and PDF download
 js/verify.js            QR scan, manual check-in, registry import

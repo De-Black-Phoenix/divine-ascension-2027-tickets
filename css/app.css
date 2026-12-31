@@ -1,10 +1,11 @@
 :root {
-  --navy: #0f2744;
-  --navy-deep: #0a1b30;
-  --gold: #d4af37;
-  --ink: #1a1f26;
-  --muted: #5c6770;
-  --card: rgba(255, 255, 255, 0.94);
+  --burgundy: #7a0d16;
+  --burgundy-deep: #4d070d;
+  --gold: #c4a574;
+  --cream: #f6efe4;
+  --ink: #3b1d1d;
+  --muted: #7a5a52;
+  --card: rgba(255, 250, 244, 0.96);
   --valid: #166534;
   --valid-bg: #dcfce7;
   --deny: #991b1b;
@@ -21,7 +22,7 @@ html, body {
 }
 
 html {
-  background: #081526;
+  background: #ead7c8;
 }
 
 body {
@@ -29,13 +30,13 @@ body {
   color: var(--ink);
   min-height: 100vh;
   background:
-    radial-gradient(900px 480px at 50% -8%, rgba(212, 175, 55, 0.18), transparent 58%),
-    linear-gradient(165deg, #1a4574 0%, #0f2744 46%, #081526 100%);
+    radial-gradient(900px 420px at 50% -10%, rgba(196, 165, 116, 0.28), transparent 58%),
+    linear-gradient(165deg, #f8f1e6 0%, #f3e4d4 48%, #e7cfc0 100%);
   background-attachment: fixed;
 }
 
 h1, h2, h3, .btn, .brand {
-  font-family: "Bricolage Grotesque", Inter, sans-serif;
+  font-family: Cinzel, "Times New Roman", serif;
 }
 
 .page {
@@ -50,8 +51,16 @@ h1, h2, h3, .btn, .brand {
 
 .brand-block {
   text-align: center;
-  color: #fff;
+  color: var(--burgundy);
   margin-bottom: 18px;
+}
+
+.brand-flyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(77, 7, 13, 0.22);
 }
 
 .brand-block h1 {
@@ -63,16 +72,19 @@ h1, h2, h3, .btn, .brand {
 }
 
 .brand-block p {
-  margin: 6px 0 0;
-  opacity: 0.92;
+  margin: 10px 0 0;
+  color: var(--burgundy);
+  font-family: Inter, "Segoe UI", sans-serif;
   font-size: 0.95rem;
+  font-weight: 600;
 }
 
 .card {
   background: var(--card);
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 18px 40px rgba(10, 27, 48, 0.28);
+  box-shadow: 0 18px 40px rgba(77, 7, 13, 0.12);
+  border: 1px solid rgba(196, 165, 116, 0.35);
 }
 
 .card + .card { margin-top: 16px; }
@@ -117,7 +129,7 @@ label {
 
 input, select, textarea {
   width: 100%;
-  border: 1px solid #d6d0e0;
+  border: 1px solid #e2d2c4;
   border-radius: 12px;
   padding: 12px 14px;
   font: inherit;
@@ -159,13 +171,13 @@ input:focus, select:focus, textarea:focus {
 
 .btn-primary {
   width: 100%;
-  color: var(--navy-deep);
-  background: var(--gold);
+  color: #fff8f0;
+  background: var(--burgundy);
 }
 
 .btn-secondary {
-  color: var(--navy);
-  background: #e8eef5;
+  color: var(--burgundy);
+  background: #f3e6d8;
 }
 
 .btn-ghost {
@@ -213,7 +225,7 @@ input:focus, select:focus, textarea:focus {
 .preview {
   display: none;
   margin-top: 16px;
-  border: 1px dashed #c5d0dc;
+  border: 1px dashed #d7c2ae;
   border-radius: 16px;
   padding: 16px;
   text-align: center;
@@ -256,7 +268,7 @@ th, td {
 th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
 
 .scanner-shell {
-  background: #0a1b30;
+  background: #4d070d;
   border-radius: 16px;
   overflow: hidden;
   min-height: 300px;
