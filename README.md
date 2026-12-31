@@ -30,6 +30,15 @@ vendor/                 QRCode.js, html5-qrcode, jsPDF
 favicon.svg
 ```
 
+## Live site
+
+Use these HTTPS addresses for event operations:
+
+- Generator: https://de-black-phoenix.github.io/divine-ascension-2027-tickets/generate.html
+- Verification: https://de-black-phoenix.github.io/divine-ascension-2027-tickets/
+
+Keep the generator and entrance devices on these exact addresses for the whole event. Ticket data is stored in the browser for that website only.
+
 ## Run locally
 
 Camera scanning needs a local web server and a secure context. From this folder:
@@ -49,7 +58,7 @@ Use the same browser and the same origin for the whole event. `localhost` and `1
 
 ### 1. Generate tickets
 
-1. Open `generate.html` on the organizer computer.
+1. Open https://de-black-phoenix.github.io/divine-ascension-2027-tickets/generate.html on the organizer computer.
 2. Enter full name, category, and optional phone number.
 3. Click **Generate ticket**. If the same name or phone already has a ticket, confirm before issuing another one.
 4. For several guests, import a CSV with columns `name,category,phone`. Comma-separated and semicolon-separated files are accepted.
@@ -69,7 +78,7 @@ Move the JSON file by USB, AirDrop, or another offline transfer. Do not rely on 
 
 ### 4. Import the registry
 
-1. Open `index.html` in **one tab only** on the dedicated scanning device.
+1. Open https://de-black-phoenix.github.io/divine-ascension-2027-tickets/ in **one tab only** on the dedicated scanning device.
 2. Choose the JSON file under **Import ticket registry**.
 3. Confirm the import.
 4. Check the loaded ticket count.
@@ -102,7 +111,7 @@ During and after the event, click **Export check-in registry**. This file includ
 - Export the check-in registry at the start of doors, mid-event, and at close.
 - Do not clear browser data.
 - Do not switch browsers.
-- Keep using `http://localhost:8080/index.html` or the same HTTPS origin used at the start.
+- Keep using `https://de-black-phoenix.github.io/divine-ascension-2027-tickets/` or the same HTTPS origin used at the start.
 
 ### 8. Recover from storage errors
 
