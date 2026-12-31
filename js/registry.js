@@ -1,9 +1,9 @@
 (function (global) {
   const EVENT = {
     name: "THE NIGHT OF DIVINE ASCENSION 2027",
-    dateLabel: "Thu, 31 Dec 2026 – Fri, 1 Jan 2027",
+    dateLabel: "Thu, 31 Dec 2026 – Fri, 1 Jan 2027 • 9:00 PM",
     dateNeedsConfirmation: false,
-    venue: "6:00 PM – 1:00 AM · Venue to be announced",
+    venue: "BethLog Towers Tse Addo",
   };
 
   const STORAGE_KEYS = {

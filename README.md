@@ -7,8 +7,8 @@ This is not a ticketing platform. It does not use Google Apps Script, Google For
 ## Event details
 
 - **Event:** THE NIGHT OF DIVINE ASCENSION 2027
-- **Date:** Thursday, 31 December 2026 – Friday, 1 January 2027, 6:00 PM – 1:00 AM
-- **Venue:** To be announced
+- **Date:** Thursday, 31 December 2026 – Friday, 1 January 2027, 9:00 PM
+- **Venue:** BethLog Towers Tse Addo
 
 ## What this includes
 
